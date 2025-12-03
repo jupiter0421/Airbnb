@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Airbnb Cereal";
+  src: url("../public/assets/fonts/AirbnbCereal_W_Bd.otf") format("otf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Airbnb";
+  src: url("../public/assets/fonts/AirbnbCereal_W_Bd.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Airbnb Cereal", "Segoe UI",
+      "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+      "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code {
+    font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+      monospace;
+  }
+
+  #hoverGradient {
+    background: radial-gradient(
+      circle at var(--x) var(--y),
+      rgba(255, 0, 0, 0.6),
+      transparent 60%
+    );
+    transition: opacity 0.3s ease;
+  }
+}
+
+.airbnb {
+  font-family: "airbnb";
+}
+
+@layer utilities {
+  @keyframes floatWave {
+    0% {
+      color: inherit;
+      transform: translateY(0);
+    }
+    50% {
+      color: red;
+      transform: translateY(-6px);
+    }
+    100% {
+      color: inherit;
+      transform: translateY(0);
+    }
+  }
+
+  .wave-letter:hover span {
+    animation: floatWave 0.3s ease-in-out;
+    display: inline-block;
+  }
+
+  @keyframes wave {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  .animate-wave {
+    animation: wave 0.5s ease-in-out infinite;
+  }
+  @keyframes waveColor {
+    0% {
+      color: inherit;
+      transform: translateY(0);
+    }
+    50% {
+      color: red;
+      transform: translateY(-2px);
+    }
+    100% {
+      color: inherit;
+      transform: translateY(0);
+    }
+  }
+
+  .wave-letter {
+    display: inline-block;
+    transition: color 0.3s ease;
+  }
+
+  .wave-container:hover .wave-letter {
+    animation: waveColor 0.4s ease forwards;
+  }
+}
